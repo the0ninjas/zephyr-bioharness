@@ -3,3 +3,14 @@
 
 # virtualenv
 venv/
+.venv/
+conda-environment.yml
+
+# Claude Code
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+run.cmd
+run.sh

@@ -28,6 +28,12 @@ Installing/Running
   `conda-environment.yml` to install a Python environment yourself or to add the
   necessary requirements to an existing environment, and then you can use that
   interpreter to run `main.py`
+- **uv:** with [uv](https://docs.astral.sh/uv/) installed, run `uv sync` once to create
+  a `.venv` with the pinned dependencies (see `pyproject.toml`), then start streaming with:
+
+  ```
+  uv run python main.py
+  ```
 
 
 Usage

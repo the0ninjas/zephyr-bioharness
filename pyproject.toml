@@ -1,0 +1,21 @@
+[project]
+name = "zephyr-bioharness"
+version = "0.1.0"
+description = "LSL adapter for Medtronic / Zephyr BioModule and BioHarness Bluetooth devices"
+requires-python = "==3.10.*"
+dependencies = [
+    "cbitstruct",
+    "pylsl>=1.16.2",
+    "pybluez2==0.46; platform_system == 'Windows'",
+    "pybluez; platform_system != 'Windows'",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'win32'"]
+no-build-package = ["pybluez2"]
+
+[[tool.uv.dependency-metadata]]
+name = "pybluez2"
+version = "0.46"
+requires-dist = []

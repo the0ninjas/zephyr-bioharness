@@ -8,6 +8,15 @@ from queue import Queue
 
 import bluetooth
 
+if sys.platform.startswith("win"):
+    # pybluez2's native_socket keys its protocol lookup table on the
+    # `Protocols` enum member (RFCOMM == 11), but `bluetooth.RFCOMM` is the
+    # legacy compat constant (== 3) that this module (and callers) use, so
+    # `BluetoothSocket(bluetooth.RFCOMM)` raises `KeyError: 3` on Windows.
+    from bluetooth import native_socket as _native_socket
+    from bluetooth.btcommon import Protocols as _Protocols
+    _native_socket.protocols[bluetooth.RFCOMM] = _native_socket.protocols[_Protocols.RFCOMM]
+
 from .protocol import encode_message, MC, MI, Message, decode_bytestream
 
 logger = logging.getLogger(__name__)
